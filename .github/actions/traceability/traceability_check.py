@@ -37,7 +37,7 @@ import httpx
 GITHUB_API = "https://api.github.com"
 # MID tier (infra-commons/meta model-registry.yaml `tier_equivalence:`) — the default
 # for CI review jobs like this one.
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 COMMENT_MARKER = "<!-- traceability-check-bot -->"
 
 # Caps to keep the context window manageable.
@@ -230,7 +230,7 @@ def run_traceability(api_key: str, requirements: str, adrs: str, codebase: str) 
         try:
             message = client.messages.create(
                 model=MODEL,
-                # Thinking tokens count against this cap: claude-sonnet-5-5 runs
+                # Thinking tokens count against this cap: claude-sonnet-5-6 runs
                 # adaptive thinking when `thinking` is omitted (and rejects
                 # {type: "disabled"}), so the old 4096 left the report itself less room.
                 max_tokens=16000,
