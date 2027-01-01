@@ -213,7 +213,7 @@ jobs:
         run: echo "Promoting pinned image ${IMAGE_REF} — build skipped."
 
       # Authenticate to the management subscription (hosts the central ACR).
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         if: ${{ inputs.image_ref == '' && inputs.mode != 'onboard-identities' }}
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -285,7 +285,7 @@ jobs:
       # schema-invalid YAML so a bad config can never reach a deploy (clients-config's
       # own PR check is authoritative; this guards the exact commit we deploy from).
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
 
@@ -796,7 +796,7 @@ jobs:
       # AZURE_CLIENT_ID/AZURE_TENANT_ID are the CUSTOMER's, which cannot authenticate
       # into Rolliq's tenant/subscription — that path reaches the central ACR with
       # the repo-level ACR_IMPORT credentials (never env-shadowed) in the next step.
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         if: ${{ matrix.environment == 'prod' && matrix.model == 'rolliq_managed' }}
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -1146,7 +1146,7 @@ jobs:
           EOF
 
       # Authenticate using OIDC — no long-lived credentials stored anywhere.
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -1527,7 +1527,7 @@ jobs:
       # steps use ARM_USE_OIDC and mint their own fresh tokens, so only the az CLI
       # seed path is exposed. Re-login here; az then caches the vault token for
       # ~60 min, so this one re-login covers every seed step that follows.
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
